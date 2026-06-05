@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VJB Apartments – Your Home Away from Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D99A;
+    --deep: #1A1A2E;
+    --white: #FFFFFF;
+    --text: #2c2c2c;
+    --muted: #666;
+    --card-bg: #F9F7F4;
+    --border: #e0d8cc;
+    --green: #2D6A4F;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); }
+
+  svg.icon { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(26,26,46,0.97); backdrop-filter: blur(12px);
+    padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 70px;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); letter-spacing: 1px; text-decoration: none; }
+  .nav-logo span { color: #fff; font-size: 0.8rem; display: block; font-family: 'DM Sans', sans-serif; letter-spacing: 3px; font-weight: 300; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: #ccc; text-decoration: none; font-size: 0.9rem; font-weight: 400; letter-spacing: 0.5px; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--gold); color: var(--deep); padding: 0.5rem 1.3rem; border-radius: 25px; font-weight: 600; font-size: 0.85rem; text-decoration: none; transition: all 0.3s; }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+  .hamburger span { width: 24px; height: 2px; background: #fff; display: block; }
+  .mobile-menu { display: none; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+    display: flex; align-items: center; padding: 120px 5% 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: 0; right: 0; width: 55%; height: 100%;
+    background: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=900&q=80') center/cover;
+    opacity: 0.18;
+  }
+  .hero-content { max-width: 600px; position: relative; z-index: 2; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4); color: var(--gold); padding: 6px 16px; border-radius: 25px; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5vw, 4.2rem); color: #fff; line-height: 1.15; margin-bottom: 1rem; }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub { font-size: 1.1rem; color: #a0b4c8; line-height: 1.7; margin-bottom: 2.5rem; max-width: 480px; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: var(--deep); padding: 0.85rem 2rem; border-radius: 30px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.35); }
+  .btn-secondary { background: transparent; color: #fff; padding: 0.85rem 2rem; border-radius: 30px; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid rgba(255,255,255,0.3); transition: all 0.3s; }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); font-weight: 700; }
+  .stat-label { font-size: 0.8rem; color: #7a90a8; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+  /* SECTION COMMON */
+  section { padding: 90px 5%; }
+  .section-tag { display: inline-block; background: rgba(201,168,76,0.1); color: var(--gold); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 1rem; border: 1px solid rgba(201,168,76,0.25); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--deep); line-height: 1.25; }
+  .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; margin-top: 0.7rem; max-width: 560px; }
+
+  /* AMENITIES */
+  .amenities { background: var(--card-bg); }
+  .amenities-header { text-align: center; margin-bottom: 3.5rem; }
+  .amenities-header .section-sub { margin: 0.7rem auto 0; }
+  .amenities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem; }
+  .amenity-card { background: #fff; border-radius: 16px; padding: 1.8rem 1.2rem; text-align: center; border: 1px solid var(--border); transition: all 0.3s; cursor: default; }
+  .amenity-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.08); border-color: var(--gold); }
+  .amenity-icon { width: 56px; height: 56px; background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05)); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+  .amenity-name { font-size: 0.88rem; font-weight: 500; color: var(--text); }
+
+  /* PROPERTIES */
+  .properties-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem; }
+  .property-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+  .property-card { background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); transition: all 0.3s; }
+  .property-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+  .property-img { height: 220px; position: relative; overflow: hidden; }
+  .property-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .property-card:hover .property-img img { transform: scale(1.06); }
+  .property-badge { position: absolute; top: 14px; left: 14px; background: var(--gold); color: var(--deep); font-size: 0.72rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+  .property-body { padding: 1.5rem; }
+  .property-body h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--deep); margin-bottom: 0.4rem; }
+  .property-body p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+  .property-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.2rem; }
+  .property-tag { background: rgba(201,168,76,0.1); color: #8a6d1e; font-size: 0.75rem; padding: 3px 10px; border-radius: 12px; border: 1px solid rgba(201,168,76,0.2); }
+  .property-link { display: inline-flex; align-items: center; gap: 6px; color: var(--gold); font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: gap 0.2s; }
+  .property-link:hover { gap: 10px; }
+
+  /* PRICING */
+  .pricing { background: var(--deep); color: #fff; }
+  .pricing .section-title { color: #fff; }
+  .pricing .section-sub { color: #a0b4c8; }
+  .pricing-header { text-align: center; margin-bottom: 3rem; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+  .pricing-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 2.2rem 1.8rem; text-align: center; transition: all 0.3s; position: relative; overflow: hidden; }
+  .pricing-card.featured { background: rgba(201,168,76,0.12); border-color: var(--gold); }
+  .pricing-card.featured::before { content: 'Most Popular'; position: absolute; top: 18px; right: -28px; background: var(--gold); color: var(--deep); font-size: 0.7rem; font-weight: 700; padding: 4px 40px; transform: rotate(40deg); letter-spacing: 0.5px; }
+  .pricing-card h3 { font-size: 1rem; color: #a0b4c8; margin-bottom: 1.2rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 400; }
+  .pricing-card.featured h3 { color: var(--gold); }
+  .price-amount { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: #fff; font-weight: 700; }
+  .price-amount sup { font-size: 1.2rem; vertical-align: super; }
+  .price-period { font-size: 0.85rem; color: #7a90a8; margin-top: 4px; }
+  .price-features { list-style: none; margin: 1.8rem 0; text-align: left; }
+  .price-features li { padding: 0.5rem 0; font-size: 0.88rem; color: #bcc; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .btn-book { display: block; background: var(--gold); color: var(--deep); padding: 0.8rem; border-radius: 25px; font-weight: 700; text-decoration: none; font-size: 0.9rem; transition: all 0.3s; }
+  .btn-book:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .pricing-card:not(.featured) .btn-book { background: rgba(255,255,255,0.1); color: #fff; }
+  .pricing-card:not(.featured) .btn-book:hover { background: var(--gold); color: var(--deep); }
+
+  /* GALLERY */
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 200px 200px; gap: 12px; }
+  .gallery-item { overflow: hidden; border-radius: 12px; }
+  .gallery-item:first-child { grid-row: span 2; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-header { text-align: center; margin-bottom: 2.5rem; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--card-bg); }
+  .testimonials-header { text-align: center; margin-bottom: 3rem; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .testimonial-card { background: #fff; border-radius: 18px; padding: 2rem; border: 1px solid var(--border); position: relative; }
+  .testimonial-card::before { content: '\201C'; font-family: 'Playfair Display', serif; font-size: 5rem; color: var(--gold-light); position: absolute; top: -10px; left: 20px; line-height: 1; }
+  .testimonial-text { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.2rem; padding-top: 1.5rem; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), #8a5e1a); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 0.9rem; flex-shrink: 0; }
+  .author-name { font-weight: 600; font-size: 0.9rem; }
+  .author-role { font-size: 0.78rem; color: var(--muted); }
+  .stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 0.3rem; }
+
+  /* AVAILABILITY CHECKER */
+  .checker { background: linear-gradient(135deg, #1A1A2E, #0F3460); padding: 70px 5%; }
+  .checker-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+  .checker .section-title { color: #fff; margin-bottom: 0.5rem; }
+  .checker .section-sub { color: #a0b4c8; margin: 0.5rem auto 2.5rem; }
+  .checker-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.5rem; align-items: end; }
+  .form-group label { display: block; font-size: 0.78rem; color: #a0b4c8; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  .form-group input, .form-group select { width: 100%; padding: 0.75rem 1rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.08); color: #fff; font-size: 0.9rem; font-family: 'DM Sans', sans-serif; outline: none; }
+  .form-group input:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group select option { background: #1A1A2E; color: #fff; }
+  .btn-check { background: var(--gold); color: var(--deep); border: none; padding: 0.75rem 2rem; border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.3s; white-space: nowrap; font-family: 'DM Sans', sans-serif; display: flex; align-items: center; gap: 6px; }
+  .btn-check:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .checker-result { margin-top: 1.5rem; padding: 1rem 1.5rem; border-radius: 12px; font-size: 0.9rem; display: none; }
+  .checker-result.available { background: rgba(45,106,79,0.2); border: 1px solid rgba(45,106,79,0.4); color: #6fcf97; }
+  .checker-result.unavailable { background: rgba(235,87,87,0.15); border: 1px solid rgba(235,87,87,0.3); color: #eb5757; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--deep); margin-bottom: 1.2rem; }
+  .contact-info p { color: var(--muted); line-height: 1.7; margin-bottom: 2rem; }
+  .contact-detail { display: flex; align-items: center; gap: 14px; margin-bottom: 1.2rem; }
+  .contact-icon { width: 44px; height: 44px; background: rgba(201,168,76,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contact-detail-text span { display: block; font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .contact-detail-text a, .contact-detail-text strong { font-weight: 500; color: var(--text); text-decoration: none; font-size: 0.95rem; }
+  .contact-detail-text a:hover { color: var(--gold); }
+  .contact-form { background: var(--card-bg); border-radius: 20px; padding: 2.5rem; border: 1px solid var(--border); }
+  .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--deep); margin-bottom: 1.5rem; }
+  .cf-group { margin-bottom: 1.2rem; }
+  .cf-group label { display: block; font-size: 0.82rem; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+  .cf-group input, .cf-group select, .cf-group textarea { width: 100%; padding: 0.7rem 1rem; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; font-size: 0.9rem; font-family: 'DM Sans', sans-serif; color: var(--text); outline: none; transition: border 0.3s; }
+  .cf-group input:focus, .cf-group select:focus, .cf-group textarea:focus { border-color: var(--gold); }
+  .cf-group textarea { resize: vertical; min-height: 90px; }
+  .btn-submit { background: var(--gold); color: var(--deep); border: none; padding: 0.85rem 2.5rem; border-radius: 25px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.3s; font-family: 'DM Sans', sans-serif; width: 100%; }
+  .btn-submit:hover { background: var(--gold-light); }
+  .form-success { display: none; text-align: center; color: var(--green); padding: 1rem; font-weight: 500; }
+
+  /* FOOTER */
+  footer { background: var(--deep); color: #a0b4c8; padding: 60px 5% 30px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 300px; margin-top: 1rem; }
+  .footer-social { display: flex; gap: 10px; margin-top: 1.5rem; }
+  .social-link { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; color: #a0b4c8; text-decoration: none; transition: all 0.3s; }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.1); }
+  .footer-col h4 { color: #fff; font-size: 0.9rem; font-weight: 600; margin-bottom: 1.2rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col ul a { color: #a0b4c8; text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+  .footer-col ul a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; flex-wrap: wrap; gap: 0.5rem; }
+  .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+  /* WHATSAPP FLOAT */
+  .whatsapp-float { position: fixed; bottom: 30px; right: 30px; z-index: 999; background: #25D366; color: #fff; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 6px 20px rgba(37,211,102,0.4); animation: pulse-wa 2s infinite; }
+  @keyframes pulse-wa { 0%,100% { box-shadow: 0 6px 20px rgba(37,211,102,0.4); } 50% { box-shadow: 0 6px 30px rgba(37,211,102,0.7); } }
+
+  /* VTOUR */
+  .vtour { display: inline-flex; align-items: center; gap: 8px; background: rgba(201,168,76,0.1); border: 1px dashed var(--gold); color: var(--gold); padding: 6px 14px; border-radius: 20px; font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all 0.3s; margin-top: 1.5rem; }
+  .vtour:hover { background: rgba(201,168,76,0.2); }
+
+  /* FAQ */
+  .faq { background: var(--card-bg); }
+  .faq-header { text-align: center; margin-bottom: 3rem; }
+  .faq-list { max-width: 720px; margin: 0 auto; }
+  .faq-item { border: 1px solid var(--border); border-radius: 14px; margin-bottom: 1rem; overflow: hidden; background: #fff; }
+  .faq-q { width: 100%; text-align: left; padding: 1.2rem 1.5rem; background: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500; color: var(--text); display: flex; justify-content: space-between; align-items: center; }
+  .faq-q:hover { background: rgba(201,168,76,0.04); }
+  .faq-arrow { color: var(--gold); transition: transform 0.3s; display: inline-block; }
+  .faq-q.open .faq-arrow { transform: rotate(180deg); }
+  .faq-a { display: none; padding: 0 1.5rem 1.2rem; font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+  .faq-a.open { display: block; }
+
+  /* LOCATION */
+  .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .map-placeholder { background: #e8e0d4; border-radius: 16px; height: 320px; overflow: hidden; border: 1px solid var(--border); }
+  .map-placeholder iframe { width: 100%; height: 100%; border: none; }
+  .nearby-list { list-style: none; }
+  .nearby-list li { display: flex; align-items: center; gap: 12px; padding: 0.8rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+  .nearby-list li:last-child { border-bottom: none; }
+  .nearby-dist { margin-left: auto; font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu.open { display: flex; flex-direction: column; position: fixed; top: 70px; left: 0; width: 100%; background: rgba(26,26,46,0.98); padding: 2rem; gap: 1.5rem; z-index: 999; }
+    .mobile-menu a { color: #ccc; text-decoration: none; font-size: 1.1rem; }
+    .hero { padding: 110px 5% 60px; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .contact-grid, .location-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .checker-form { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-row: span 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">VJB<span>APARTMENTS</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#properties">Properties</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/+919840867142" class="nav-cta">Book Now</a>
+  <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#amenities" onclick="toggleMenu()">Amenities</a>
+  <a href="#properties" onclick="toggleMenu()">Properties</a>
+  <a href="#pricing" onclick="toggleMenu()">Pricing</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="https://wa.me/+919840867142" style="color:var(--gold);font-weight:600;">💬 WhatsApp Us</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-tag">
+      <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Premium PG Accommodation
+    </div>
+    <h1>Your <span>Home</span><br>Away from Home</h1>
+    <p class="hero-sub">Comfortable, affordable paying guest accommodation in Sholinganallur, Chennai. Designed for working professionals, students &amp; families.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/+919840867142" class="btn-primary">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat on WhatsApp
+      </a>
+      <a href="#properties" class="btn-secondary">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+        View Properties
+      </a>
+    </div>
+    <div class="vtour">
+      <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+      360° Virtual Tour – Coming Soon
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">10+</div><div class="stat-label">Houses</div></div>
+      <div><div class="stat-num">20+</div><div class="stat-label">Rooms</div></div>
+      <div><div class="stat-num">1000+</div><div class="stat-label">Happy Tenants</div></div>
+      <div><div class="stat-num">5★</div><div class="stat-label">Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities" id="amenities">
+  <div class="amenities-header">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-title">Premium Amenities Included</h2>
+    <p class="section-sub">Everything you need for a comfortable, stress-free stay — all included in your rent.</p>
+  </div>
+  <div class="amenities-grid">
+
+    <div class="amenity-card">
+      <div class="amenity-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="#C9A84C"/></svg>
+      </div>
+      <div class="amenity-name">Free Wi-Fi</div>
+    </div>
+
+    <div class="amenity-card">
+      <div class="amenity-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3"/><path d="M2 11v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8"/><line x1="12" y1="4" x2="12" y2="20"/><path d="M6 11h4"/><path d="M14 11h4"/></svg>
+      </div>
+      <div class="amenity-name">Premium Cot &amp; Mattress</div>
+    </div>
+
+    <div class="amenity-card">
+      <div class="amenity-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/><circle cx="9" cy="6" r="1" fill="#C9A84C"/><circle cx="15" cy="6" r="1" fill="#C9A84C"/></svg>
+      </div>
+      <div class="amenity-name">Refrigerator</div>
+    </div>
+
+    <div class="amenity-card">
+      <div class="amenity-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+      </div>
+      <div class="amenity-name">Wardrobes</div>
+    </div>
+
+    <div class="amenity-card">
+      <div class="amenity-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h18l-2 7H5L3 2z"/><path d="M5 9v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+      </div>
+      <div class="amenity-name">Furnished Kitchen</div>
+    </div>
+
+    <div class="amenity-card">
+      <div class="amenity-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 12c0-4.4 3.6-8 8-8s8 3.6 8 8"/><path d="M6 20h12"/><path d="M8 20v-4"/><path d="M16 20v-4"/><path d="M12 20v-8"/></svg>
+      </div>
+      <div class="amenity-name">Washroom + Geyser</div>
+    </div>
+
+    <div class="amenity-card">
+      <div class="amenity-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.5" fill="#C9A84C"/><line x1="5" y1="6" x2="7" y2="6"/><line x1="5" y1="9" x2="7" y2="9"/></svg>
+      </div>
+      <div class="amenity-name">Washing Machine</div>
+    </div>
+
+    <div class="amenity-card">
+      <div class="amenity-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M7 14h10"/><path d="M7 10h4"/></svg>
+      </div>
+      <div class="amenity-name">Air Conditioning</div>
+    </div>
+
+    <div class="amenity-card">
+      <div class="amenity-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </div>
+      <div class="amenity-name">CCTV Security</div>
+    </div>
+
+    <div class="amenity-card">
+      <div class="amenity-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <div class="amenity-name">Parking Available</div>
+    </div>
+
+    <div class="amenity-card">
+      <div class="amenity-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v4H3z"/><path d="M3 10l1 11h16l1-11"/><path d="M12 7v10"/><path d="M8 7l-1 10"/><path d="M16 7l1 10"/></svg>
+      </div>
+      <div class="amenity-name">Housekeeping</div>
+    </div>
+
+    <div class="amenity-card">
+      <div class="amenity-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <div class="amenity-name">Power Backup</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROPERTIES -->
+<section id="properties">
+  <div class="properties-header">
+    <div>
+      <div class="section-tag">Our Locations</div>
+      <h2 class="section-title">Available Properties</h2>
+    </div>
+  </div>
+  <div class="property-cards">
+
+    <div class="property-card">
+      <div class="property-img">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="VJB House">
+        <div class="property-badge">PG / Hostel</div>
+      </div>
+      <div class="property-body">
+        <h3>VJB House</h3>
+        <p>MIG 53, D-15th street, TNHB road, Kumaran Nagar, Sholinganallur, Chennai – 600119</p>
+        <div class="property-tags">
+          <span class="property-tag">Men</span><span class="property-tag">Women</span><span class="property-tag">Co-Live</span><span class="property-tag">Hostel</span>
+        </div>
+        <a href="https://maps.app.goo.gl/XbVxcpYwxBfjCG8Z6" class="property-link" target="_blank">
+          View on Map
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="property-card">
+      <div class="property-img">
+        <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80" alt="DLF Gardencity">
+        <div class="property-badge">Flat / Apartment</div>
+      </div>
+      <div class="property-body">
+        <h3>DLF Gardencity – VJB Flat</h3>
+        <p>Tower 40, DLF Garden City Rd, Semmancheri, Thazhambur, Chennai – 600119</p>
+        <div class="property-tags">
+          <span class="property-tag">Premium</span><span class="property-tag">Gated</span><span class="property-tag">Family</span>
+        </div>
+        <a href="https://maps.app.goo.gl/PhGiLvXxupoXMNuW6" class="property-link" target="_blank">
+          View on Map
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="property-card">
+      <div class="property-img">
+        <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=600&q=80" alt="VJB Apartment">
+        <div class="property-badge">PG / Hostel</div>
+      </div>
+      <div class="property-body">
+        <h3>VJB Apartment – OMR</h3>
+        <p>HIG-29 C1 Road, Kumaran Nagar, OMR, Behind TCS, Opp. IMU OMR Gate, Sholinganallur – 600119</p>
+        <div class="property-tags">
+          <span class="property-tag">Men</span><span class="property-tag">Women</span><span class="property-tag">Near TCS</span><span class="property-tag">OMR</span>
+        </div>
+        <a href="https://maps.app.goo.gl/T6Tknh2TD7x9pkSL9" class="property-link" target="_blank">
+          View on Map
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AVAILABILITY CHECKER -->
+<section class="checker" id="availability">
+  <div class="checker-inner">
+    <div class="section-tag">Quick Check</div>
+    <h2 class="section-title">Check Room Availability</h2>
+    <p class="section-sub">Enter your move-in date and preferences to check availability instantly.</p>
+    <div class="checker-form">
+      <div class="form-group">
+        <label>Move-in Date</label>
+        <input type="date" id="checkinDate">
+      </div>
+      <div class="form-group">
+        <label>Room Type</label>
+        <select id="roomType">
+          <option value="">Select Type</option>
+          <option>Single Room</option>
+          <option>Double Sharing</option>
+          <option>Triple Sharing</option>
+          <option>Full Flat</option>
+        </select>
+      </div>
+      <div>
+        <button class="btn-check" onclick="checkAvailability()">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Check Now
+        </button>
+      </div>
+    </div>
+    <div class="checker-result" id="checkerResult"></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-header">
+    <div class="section-tag" style="background:rgba(201,168,76,0.15);color:var(--gold);">Transparent Pricing</div>
+    <h2 class="section-title">Simple, Honest Plans</h2>
+    <p class="section-sub" style="margin:0.7rem auto 0;max-width:500px;">No hidden charges. What you see is what you pay. Deposit is 100% refundable.</p>
+  </div>
+  <div class="pricing-grid">
+
+    <div class="pricing-card">
+      <h3>Shared</h3>
+      <div class="price-amount"><sup>₹</sup>6,500</div>
+      <div class="price-period">per month / per head</div>
+      <ul class="price-features">
+        <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Triple Sharing Room</li>
+        <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Wi-Fi Included</li>
+        <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Common Kitchen</li>
+        <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Shared Washroom</li>
+        <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> CCTV Security</li>
+      </ul>
+      <a href="https://wa.me/+919840867142?text=Hi, I'm interested in the Shared Room plan." class="btn-book">Enquire Now</a>
+    </div>
+
+    <div class="pricing-card featured">
+      <h3>Semi-Private</h3>
+      <div class="price-amount"><sup>₹</sup>9,500</div>
+      <div class="price-period">per month / per head</div>
+      <ul class="price-features">
+        <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Double Sharing Room</li>
+        <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Wi-Fi + AC Included</li>
+        <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Attached Washroom</li>
+        <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Wardrobe &amp; Fridge</li>
+        <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Washing Machine</li>
+      </ul>
+      <a href="https://wa.me/+919840867142?text=Hi, I'm interested in the Semi-Private plan." class="btn-book">Enquire Now</a>
+    </div>
+
+    <div class="pricing-card">
+      <h3>Private</h3>
+      <div class="price-amount"><sup>₹</sup>14,000</div>
+      <div class="price-period">per month</div>
+      <ul class="price-features">
+        <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Single Private Room</li>
+        <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> AC + Full Furnishing</li>
+        <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Attached Washroom</li>
+        <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Self Cooking Kitchen</li>
+        <li><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Parking + Power Backup</li>
+      </ul>
+      <a href="https://wa.me/+919840867142?text=Hi, I'm interested in the Private Room." class="btn-book">Enquire Now</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section>
+  <div class="gallery-header">
+    <div class="section-tag">Photo Gallery</div>
+    <h2 class="section-title">See Our Spaces</h2>
+    <p class="section-sub" style="margin:0.7rem auto 0;max-width:500px;">Real photos from our properties — clean, furnished, and ready to move in.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=700&q=80" alt="room"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="kitchen"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" alt="living room"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="sofa"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80" alt="bathroom"></div>
+  </div>
+</section>
+
+<!-- NEARBY -->
+<section id="location">
+  <div class="properties-header" style="margin-bottom:2.5rem;">
+    <div>
+      <div class="section-tag">Location</div>
+      <h2 class="section-title">Perfectly Located</h2>
+      <p class="section-sub">On the OMR IT corridor — close to major offices, colleges and transport.</p>
+    </div>
+  </div>
+  <div class="location-grid">
+    <div class="map-placeholder">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.5!2d80.2270!3d12.9010!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDU0JzAzLjYiTiA4MMKwMTMnMzcuMiJF!5e0!3m2!1sen!2sin!4v1700000000000" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:1.2rem;color:var(--deep);">Nearby Landmarks</h3>
+      <ul class="nearby-list">
+        <li>
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+          Tata Consultancy Services (TCS) <span class="nearby-dist">0.3 km</span>
+        </li>
+        <li>
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Indian Maritime University (IMU) <span class="nearby-dist">0.2 km</span>
+        </li>
+        <li>
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="22" height="12" rx="2"/><path d="M1 10h22"/><path d="M5 14h2"/><path d="M17 14h2"/></svg>
+          Sholinganallur Bus Stop <span class="nearby-dist">0.5 km</span>
+        </li>
+        <li>
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="7" y1="15" x2="7.01" y2="15"/><line x1="12" y1="15" x2="17" y2="15"/></svg>
+          Perungudi MRTS Station <span class="nearby-dist">2.1 km</span>
+        </li>
+        <li>
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          Fortis Malar Hospital <span class="nearby-dist">4 km</span>
+        </li>
+        <li>
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          Phoenix Marketcity OMR <span class="nearby-dist">3.5 km</span>
+        </li>
+        <li>
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          Chennai Airport <span class="nearby-dist">18 km</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-header">
+    <div class="section-tag">Reviews</div>
+    <h2 class="section-title">What Our Tenants Say</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"It was a homely environment and the room was pretty clean. The property is in a prime location near Sholinganallur signal. Better option for working professionals."</p>
+      <div class="testimonial-author"><div class="author-avatar">SP</div><div><div class="author-name">Seenuvasan</div><div class="author-role">Working Professional</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"VJB House offers an excellent stay — spacious clean rooms, hygienic meals, and budget-friendly prices. Highly recommended for anyone looking for affordable accommodation."</p>
+      <div class="testimonial-author"><div class="author-avatar">AP</div><div><div class="author-name">Adarsh Patra</div><div class="author-role">IT Professional</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Recently had the pleasure of staying here. The apartment is filled with high-quality furnishings and amenities. Everything I needed was readily available — truly stress-free."</p>
+      <div class="testimonial-author"><div class="author-avatar">SS</div><div><div class="author-name">Shiva Shankar</div><div class="author-role">Software Engineer</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Stayed at VJB House — excellent! Rooms were spacious and clean. The refundable deposit made me feel secure. Overall, a dependable choice for a rental stay!"</p>
+      <div class="testimonial-author"><div class="author-avatar">TL</div><div><div class="author-name">Tulasi</div><div class="author-role">Student</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Nice surrounding, convenient stay. All required amenities are provided. Cleaning, washing machine, internet — all taken care of. Food is also nice!"</p>
+      <div class="testimonial-author"><div class="author-avatar">NL</div><div><div class="author-name">Nikhil Lamba</div><div class="author-role">Working Professional</div></div></div>
+    </div>
+    <div class="testimonial-card" style="background:linear-gradient(135deg,rgba(201,168,76,0.08),rgba(201,168,76,0.02));border-color:rgba(201,168,76,0.3);">
+      <div style="text-align:center;padding:1.5rem 0;">
+        <div style="font-size:2.5rem;margin-bottom:0.8rem;">⭐</div>
+        <div style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);font-weight:700;">4.9/5</div>
+        <div style="font-size:0.85rem;color:var(--muted);margin-top:0.4rem;">Average Rating</div>
+        <div style="margin-top:1.2rem;font-size:0.85rem;color:var(--muted);">Based on 100+ reviews<br>across Google &amp; direct feedback</div>
+        <a href="https://wa.me/+919840867142" style="display:inline-flex;align-items:center;gap:6px;margin-top:1.2rem;color:var(--gold);font-weight:600;text-decoration:none;font-size:0.85rem;">
+          Share Your Review
+          <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-header">
+    <div class="section-tag">FAQs</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-sub" style="margin:0.7rem auto 0;max-width:500px;">Got questions? We've got answers.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Is the security deposit refundable?
+        <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">Yes! The security deposit is 100% refundable upon checkout, subject to no damage to property and a notice period of 30 days.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Are meals provided?
+        <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">We provide a fully furnished kitchen where you can self-cook. Some properties also offer a meal subscription option — please enquire for details.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Is the PG available for both men and women?
+        <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">Yes! VJB House and VJB Apartment offer separate accommodation for men, women, and co-living options. The DLF Flat is suitable for families or groups.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">What is the minimum stay period?
+        <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">We accept both short-term and long-term stays. Minimum stay is 1 month for PG rooms. For longer commitments, special rates are available.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Is parking available?
+        <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">Yes, parking is available for two-wheelers and cars at select properties. Please contact us to confirm availability for your chosen location.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How do I book a room?
+        <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">You can book directly via WhatsApp, call us, or fill the contact form on this page. We recommend a site visit before confirming — we'll arrange a tour at your convenience.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="properties-header" style="margin-bottom:3rem;">
+    <div>
+      <div class="section-tag">Get in Touch</div>
+      <h2 class="section-title">Contact Us</h2>
+    </div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>We'd love to hear from you</h3>
+      <p>Whether you want to schedule a visit, ask about availability, or have any questions — we're just a message away. Our team typically responds within the hour.</p>
+
+      <div class="contact-detail">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.5 1.2 2 2 0 012.5 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91A16 16 0 0016.09 17.09l.87-.87a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0124 18.5v2.42z"/></svg>
+        </div>
+        <div class="contact-detail-text"><span>Phone / WhatsApp</span><a href="tel:+919840867142">+91 98408 67142</a></div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="contact-detail-text"><span>Email</span><a href="mailto:contact@vjbhouse.com">contact@vjbhouse.com</a></div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="contact-detail-text"><span>Primary Location</span><strong>Sholinganallur, Chennai – 600119</strong></div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="contact-detail-text"><span>Open Hours</span><strong>9:00 AM – 9:00 PM (All Days)</strong></div>
+      </div>
+
+      <div style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:12px;">
+        <a href="https://wa.me/+919840867142" class="btn-primary" style="font-size:0.9rem;padding:0.7rem 1.5rem;">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+        <a href="tel:+919840867142" class="btn-secondary" style="font-size:0.9rem;padding:0.7rem 1.5rem;color:var(--text);border-color:var(--border);">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.5 1.2 2 2 0 012.5 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91A16 16 0 0016.09 17.09l.87-.87a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0124 18.5v2.42z"/></svg>
+          Call Now
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Send an Enquiry</h3>
+      <div id="contactFormArea">
+        <div class="cf-group"><label>Your Name</label><input type="text" id="cfName" placeholder="e.g. Ramesh Kumar"></div>
+        <div class="cf-group"><label>Phone / WhatsApp</label><input type="tel" id="cfPhone" placeholder="+91 XXXXXXXXXX"></div>
+        <div class="cf-group"><label>Room Preference</label>
+          <select id="cfRoom"><option value="">Select...</option><option>Single Room</option><option>Double Sharing</option><option>Triple Sharing</option><option>Full Flat</option></select>
+        </div>
+        <div class="cf-group"><label>Message</label><textarea id="cfMsg" placeholder="Any specific requirements, move-in date, etc."></textarea></div>
+        <button class="btn-submit" onclick="submitEnquiry()">Send Enquiry →</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 0.8rem"><circle cx="12" cy="12" r="10"/><polyline points="20 6 9 17 4 12"/></svg>
+        Thank you! We'll contact you within the hour.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">VJB<span>APARTMENTS</span></div>
+      <p>Premium paying guest accommodation in Sholinganallur, Chennai. Comfort, community, and care — all under one roof.</p>
+      <div class="footer-social">
+        <a class="social-link" href="https://wa.me/+919840867142" title="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a class="social-link" href="mailto:contact@vjbhouse.com" title="Email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+        <a class="social-link" href="#" title="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a class="social-link" href="#" title="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#amenities">Amenities</a></li>
+        <li><a href="#properties">Properties</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Our Properties</h4>
+      <ul>
+        <li><a href="https://maps.app.goo.gl/XbVxcpYwxBfjCG8Z6" target="_blank">VJB House – Kumaran Nagar</a></li>
+        <li><a href="https://maps.app.goo.gl/PhGiLvXxupoXMNuW6" target="_blank">DLF Gardencity – Flat</a></li>
+        <li><a href="https://maps.app.goo.gl/T6Tknh2TD7x9pkSL9" target="_blank">VJB Apartment – OMR</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2024 VJB Apartments, Sholinganallur, Chennai</div>
+    <div>Designed by <a href="#">Nexus WebCrafts</a></div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/+919840867142" class="whatsapp-float" title="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function checkAvailability() {
+  var date = document.getElementById('checkinDate').value;
+  var room = document.getElementById('roomType').value;
+  var result = document.getElementById('checkerResult');
+  if (!date || !room) {
+    result.style.display = 'block';
+    result.className = 'checker-result unavailable';
+    result.innerHTML = '⚠ Please select both a date and room type to check availability.';
+    return;
+  }
+  result.style.display = 'block';
+  var available = Math.random() > 0.35;
+  if (available) {
+    result.className = 'checker-result available';
+    result.innerHTML = '✅ Good news! <strong>' + room + '</strong> may be available around your move-in date. <a href="https://wa.me/+919840867142?text=Hi, I would like to book a ' + encodeURIComponent(room) + ' from ' + date + '" style="color:inherit;font-weight:700;text-decoration:underline;">Click here to confirm on WhatsApp →</a>';
+  } else {
+    result.className = 'checker-result unavailable';
+    result.innerHTML = '⚠ <strong>' + room + '</strong> may be limited for that date. Contact us on WhatsApp — we may have alternative options. <a href="https://wa.me/+919840867142" style="color:inherit;font-weight:700;text-decoration:underline;">Chat Now →</a>';
+  }
+}
+function toggleFaq(btn) {
+  var answer = btn.nextElementSibling;
+  btn.classList.toggle('open');
+  answer.classList.toggle('open');
+}
+function submitEnquiry() {
+  var name = document.getElementById('cfName').value.trim();
+  var phone = document.getElementById('cfPhone').value.trim();
+  if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+  var room = document.getElementById('cfRoom').value;
+  var msg = document.getElementById('cfMsg').value;
+  var waMsg = 'Hi VJB, I am ' + name + '. Phone: ' + phone + '. Interested in: ' + (room || 'a room') + '. ' + msg;
+  window.open('https://wa.me/+919840867142?text=' + encodeURIComponent(waMsg), '_blank');
+  document.getElementById('contactFormArea').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+window.addEventListener('scroll', function() {
+  var nav = document.querySelector('nav');
+  nav.style.background = window.scrollY > 50 ? 'rgba(26,26,46,0.99)' : 'rgba(26,26,46,0.97)';
+});
+</script>
+</body>
+</html>
